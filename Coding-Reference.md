@@ -35,12 +35,12 @@ in both Loop and Output, `state.foo` will be an array of 2 random numbers, and `
 **Note**: Any of the provided variable or function names listed above (e.g. `x`, `r`, `dt`) should not be redefined. This includes the other blocks.
 
 # Loop block
-This is run once every frame. Use it to do LED-independent calculations. `state` can be mutated. `return` is not needed.
+This is run once every frame. Use it to do LED-independent calculations and mutate `state` accordingly. A `return` is not needed (but can be used e.g. for early termination).
 
-Following up from the earlier example,
+Following the earlier example,
 ```javascript
 // increase bar based on generated random number
-state.bar += state.foo[0]*dt;
+state.bar += state.foo[0] * dt;
 
 // reset if too big
 if ( state.bar > 1 ) {
@@ -51,6 +51,8 @@ is a possible Loop block.
 
 # Output block
 This is run once per LED per frame. `color` is a [`THREE.Color`](https://threejs.org/docs/#api/math/Color) instance that needs to be returned after being set. Various methods for setting the colour are available, but the most direct are `setHSL` and `setRGB` (both of the methods also return the newly modified `color` so it is possible to `return` the statement directly).
+
+For performance reasons and easier porting, the code in this block should not modify `state`. `color` is reused for all the LEDs, so not explicitly assigning a value might give undesired results.
 
 For example:
 ```javascript
