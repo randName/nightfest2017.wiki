@@ -1,35 +1,57 @@
 # Introduction
-The entire tunnel surface can be thought of as a bounded region on the xy-plane, and the LEDs being points on it. By using the coordinates and other parameters, graphics and animations can be generated parametrically
+The entire tunnel surface can be thought of as a bounded region on the xy-plane, and the LEDs being points on it. By using the coordinates and other parameters, graphics and animations can be generated parametrically.
 
 Refer to the [coding reference](./Coding-Reference) for the variables used below.
 
+*Note*: While only coordinates and specific parameters are mentioned, any state variables can also be stored and used in calculations.
+
 # Colour
-To determine the colour of the LED, a transformation is applied to its coordinates to obtain a RGB (or HSV) value.
+To determine the colour of an LED, a transformation can be applied to its coordinates to obtain a RGB (or HSV) value.
+
+The HSV colourspace is more suitable when only the hue needs to be adjusted. It is also easy to control brightness.
 
 *To be completed*
 
 # Shapes
 Shapes are just a bunch of selected points. To see if a particular LED should be lit up, the coordinates of the LED are checked against the desired equation.
 
+If a LED is off, only the V value needs to be set to 0 in the case of HSV. If RGB is used, all 3 values need to be set to 0.
+
 ## Circles
-There are 3 parameters that define a circle: the location of the center (`cx`, `cy`) and the radius (`r`). To determine if a point lies in a circle, we check if the distance to the center is less than or equals to the radius.
+There are 3 parameters that define a circle: the location of the center (`cx`, `cy`) and the radius (`r`). To determine if a point lies in a circle, the distance to the center should be less than or equals to the radius.
 
     if ( hypot(x - cx, y - cy) <= r ) // light up LED
 
 **Note**: As `hypot` takes the square root, it can be slow on hardware as it uses floating point math. The workaround is to square both sides of the equation: `sq(x - cx) + sq(x - cx) <= sq(r)`.
 
 ## Unfilled circles
-Similar to circles, but instead of checking if the distance is less than or equals, we check that the distance is within a certain distance from the center (`b`, thickness).
+Similar to circles, but instead of checking just the upper bound, the distance should be within a certain range from the center (`b`, thickness).
 
     if ( abs(hypot(x - cx, y - cy) - r) <= b ) // light up LED
 
 `abs(a) <= b` is just a lazy way of writing `-b <= a <= b` (which actually needs to be split into 2 statements).
 
-## Rain
-
-*To be completed*
-
 # Animation
-To animate graphics, we use the `t` and `dt` values.
+To animate graphics, the `t` and `dt` values can be used.
+
+## Transforming shapes
+### Translation
+Translating a shape requires a velocity vector (`vx`, `vy`) that determines both the speed and direction of movement.
+
+    cx += vx * dt;
+    cy += vy * dt;
+
+### Rotation
+Rotating a shape requires the speed of rotation (`vr`). The elements of the rotation matrix are calculated:
+
+    cos_t = cos(vr * dt);
+    sin_t = sin(vr * dt);
+
+For each coordinate parameter, the new coordinates are obtained with
+
+    new_x = x * cos_t - y * sin_t;
+    new_y = x * sin_t + y * cos_t;
+
+## Rain
 
 *To be completed*
