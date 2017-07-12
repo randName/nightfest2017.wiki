@@ -34,7 +34,11 @@ Similar to circles, but instead of checking just the upper bound, the distance s
 # Animation
 To animate graphics, the `t` and `dt` values can be used.
 
-## Transforming shapes
+For a full understanding of the concept, there is a Khan Academy course: [Pixar in a Box - Animation](https://www.khanacademy.org/partner-content/pixar/animate). It takes about an hour to complete.
+
+## Affine Transformations
+While all affine transformations can be done with the appropriate tranformation matrix, it is often simpler to apply individual transformations separately.
+
 ### Translation
 Translating a shape requires a velocity vector (`vx`, `vy`) that determines both the speed and direction of movement.
 
@@ -52,6 +56,10 @@ For each coordinate parameter, the new coordinates are obtained with
     new_x = x * cos_t - y * sin_t;
     new_y = x * sin_t + y * cos_t;
 
+## Movement along a path
+Obtain the [parameteric form](https://en.wikipedia.org/wiki/Parametric_equation) of the path, and use `t` as the parameter (appropriately scaled). Update the center of the object accordingly.
+
+# Advanced topics
 ## Rain
 
 *To be completed*
