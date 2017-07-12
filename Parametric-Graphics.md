@@ -3,7 +3,7 @@ The entire tunnel surface can be thought of as a bounded region on the xy-plane,
 
 Refer to the [coding reference](./Coding-Reference) for the variables used below.
 
-*Note*: While only coordinates and specific parameters are mentioned, any state variables can also be stored and used in calculations.
+**Note**: While only coordinates and specific parameters are mentioned, any state variables can also be stored and used in calculations.
 
 # Colour
 To determine the colour of an LED, a transformation can be applied to its coordinates to obtain a RGB (or HSV) value.
