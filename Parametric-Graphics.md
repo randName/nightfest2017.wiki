@@ -42,7 +42,7 @@ Translating a shape requires a velocity vector (`vx`, `vy`) that determines both
     cy += vy * dt;
 
 ### Rotation
-Rotating a shape requires the speed of rotation (`vr`). The elements of the rotation matrix are calculated:
+Rotating a shape requires the speed of rotation (`vr`). The elements of the [rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix) are calculated:
 
     cos_t = cos(vr * dt);
     sin_t = sin(vr * dt);
