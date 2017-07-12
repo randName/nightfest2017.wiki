@@ -19,19 +19,21 @@ The HSL colourspace is more suitable when only the hue needs to be adjusted. It 
 # Shapes
 [Pixar in a Box - Rigging](https://www.khanacademy.org/partner-content/pixar/pixar-rigging) - Representing a shape object in code
 
-Shapes are just a bunch of selected points. To see if a particular LED should be lit up, the coordinates of the LED are checked against the desired equation.
+Shapes are just a bunch of selected points. To see if a particular LED should be lit up, the coordinates of the LED are checked against the desired equation. If a LED is off, only the L value needs to be set to 0 in the case of HSL. If RGB is used, all 3 values need to be set to 0.
 
-If a LED is off, only the L value needs to be set to 0 in the case of HSL. If RGB is used, all 3 values need to be set to 0.
+**Note**: The axes are not of the same scale, i.e. a difference of 0.1 represents different lengths in each axis. This means that if a regular shape is desired, the dimensions need to be scaled appropriately.
 
-## Circles
-There are 3 parameters that define a circle: the location of the center (`cx`, `cy`) and the radius (`r`). To determine if a point lies in a circle, the distance to the center should be less than or equals to the radius.
+## Circles/Ellipses
+There are 3 parameters that define a circle: the location of the center (`cx`, `cy`) and the radius (`r`). To determine if a point lies in a circle, the distance to the center should be less than or equals to the radius. But as mentioned, the axes are not to scale; the `x` axis is much sparser and thus needs to be multiplied by a factor (empirically determined to be ~5)
 
-    if ( hypot(x - cx, y - cy) <= r ) // light up LED
+    if ( hypot((x - cx) * 5, y - cy) <= r ) // light up LED
 
-**Note**: As `hypot` takes the square root, it can be slow on hardware as it uses floating point math. The workaround is to square both sides of the equation: `sq(x - cx) + sq(x - cx) <= sq(r)`.
+**Note**: As `hypot` takes the square root, it can be slow on hardware as it uses floating point math. The workaround is to square both sides of the equation: `sq((x - cx) * 5) + sq(x - cx) <= sq(r)`.
 
-## Unfilled circles
-Similar to circles, but instead of checking just the upper bound, the distance should be within a certain range from the center (`b`, thickness).
+For an ellipse, each axis has its scaling factor. The magnitude of `r` will be different from a circle of comparable size.
+
+## Unfilled circles/ellipses
+Similar to above, but instead of checking just the upper bound, the distance should be within a certain range from the center (`b`, thickness). The same adjustments can be made for ellipses.
 
     if ( abs(hypot(x - cx, y - cy) - r) <= b ) // light up LED
 
@@ -40,7 +42,7 @@ Similar to circles, but instead of checking just the upper bound, the distance s
 # Animation
 [Pixar in a Box - Animation](https://www.khanacademy.org/partner-content/pixar/animate)
 
-To animate graphics, the `t` and `dt` values can be used.
+To animate graphics, the `t` and `dt` values can be used. The same warning about axis scales apply.
 
 ## Affine Transformations
 While all affine transformations can be done with the appropriate tranformation matrix, it is often simpler to apply individual transformations separately.
