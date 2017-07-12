@@ -24,11 +24,11 @@ Shapes are just a bunch of selected points. To see if a particular LED should be
 **Note**: The axes are not of the same scale, i.e. a difference of 0.1 represents different lengths in each axis. This means that if a regular shape is desired, the dimensions need to be scaled appropriately.
 
 ## Circles/Ellipses
-There are 3 parameters that define a circle: the location of the center (`cx`, `cy`) and the radius (`r`). To determine if a point lies in a circle, the distance to the center should be less than or equals to the radius. But as mentioned, the axes are not to scale; the `x` axis is much sparser and thus needs to be multiplied by a factor (empirically determined to be ~5)
+There are 3 parameters that define a circle: the location of the center (`cx`, `cy`) and the radius (`r`). To determine if a point lies in a circle, the distance to the center should be less than or equals to the radius. But as mentioned, the axes are not to scale; the `x` axis is much sparser and thus needs to be multiplied by a factor (empirically determined to be ~5).
 
     if ( hypot((x - cx) * 5, y - cy) <= r ) // light up LED
 
-**Note**: As `hypot` takes the square root, it can be slow on hardware as it uses floating point math. The workaround is to square both sides of the equation: `sq((x - cx) * 5) + sq(x - cx) <= sq(r)`.
+**Note**: As `hypot` takes the square root, it can be slow on hardware as it uses floating point math. The workaround is to square both sides of the equation: `sq((x - cx) * 5) + sq(y - cy) <= sq(r)`.
 
 For an ellipse, each axis has its scaling factor. The magnitude of `r` will be different from a circle of comparable size.
 
