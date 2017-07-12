@@ -1,9 +1,16 @@
 # Balls
 ## Setup
+Create an array of 15 circles, each with
+- center coords (`cx`, `cy`)
+- velocity (`dx`, `dy`)
+- color (`cl`)
 ```javascript
-// create an array of 15 circles, each with a random center (cx, cy), velocity (dx, dy) and color (cl)
 return {
-    c: Array.from({length:15}, ()=>({cx: rand(), cy: rand(), dx: rand(), dy: rand(), cl: rand()}))
+    c: Array.from({length: 15}, ()=>({
+        cx: rand(), cy: rand(),
+        dx: rand(), dy: rand(),
+        cl: rand()
+    }))
 }
 ```
 ## Loop
