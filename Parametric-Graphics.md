@@ -71,6 +71,3 @@ Obtain the [parameteric form](https://en.wikipedia.org/wiki/Parametric_equation)
 
 ## Patterns
 [Pixar in a Box - Patterns](https://www.khanacademy.org/partner-content/pixar/pattern)
-
-### Rain
-*To be completed*
