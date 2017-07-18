@@ -21,11 +21,13 @@ state.c = state.c.map(function(v){
     v.cx += v.dx * dt * 0.1; // move x
 
     if (v.cx > 1) {    // if reached the edge
-        v.cx = 0;      // go back to start
-        v.dx = rand(); // and
-        v.dy = rand(); // reset
-        v.cl = rand(); // everything
-        return v       // don't bother with y
+        return {
+            cx: 0;      // go back to start
+            cy: rand(), // and
+            dx: rand(), // reset
+            dy: rand(), // everything
+            cl: rand(), // (also don't bother with y)
+        }
     }
 
     v.cy += v.dy * dt * 0.1; // move y
