@@ -7,6 +7,7 @@ Create an array of 15 circles, each with
 ```javascript
 // generator
 var gn = (r) => ({ cx: r?0:rand(), cy: rand(), dx: rand(), dy: rand(), cl: rand()});
+
 return {
     gen: gn, // store the generator so we can use it later
     c: Array.from({length: 15}, gn)
