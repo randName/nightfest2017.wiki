@@ -5,12 +5,11 @@ Create an array of 15 circles, each with
 - velocity (`dx`, `dy`)
 - color (`cl`)
 ```javascript
+// generator
+var gn = (r) => ({ cx: r?0:rand(), cy: rand(), dx: rand(), dy: rand(), cl: rand()});
 return {
-    c: Array.from({length: 15}, ()=>({
-        cx: rand(), cy: rand(),
-        dx: rand(), dy: rand(),
-        cl: rand()
-    }))
+    gen: gn, // store the generator so we can use it later
+    c: Array.from({length: 15}, gn)
 }
 ```
 ## Loop
@@ -21,19 +20,13 @@ state.c = state.c.map(function(v){
     v.cx += v.dx * dt * 0.1; // move x
 
     if (v.cx > 1) {    // if reached the edge
-        return {
-            cx: 0;      // go back to start
-            cy: rand(), // and
-            dx: rand(), // reset
-            dy: rand(), // everything
-            cl: rand(), // (also don't bother with y)
-        }
+        return state.gn(true); // return new circle
     }
 
     v.cy += v.dy * dt * 0.1; // move y
 
     if ( v.cy < 0 || v.cy > 1 ) { // if reached the edge
-        v.dy = -v.dy;             // bounce (reflect y velocity)
+        v.dy *= -1;               // bounce (reflect y velocity)
     }
 
     return v
