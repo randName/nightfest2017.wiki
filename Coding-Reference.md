@@ -9,7 +9,7 @@ Other than those, 2 more values are available
 - `n`: Index of LED on strip
 
 In the main update loop, 2 time-based values are provided:
-- `t`: Milliseconds since page was opened
+- `t`: Seconds since page was opened
 - `dt`: Seconds since last loop (typically used for movement calculations)
 
 [Math functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) are available. These have been brought out for convenience (just use `foo()` instead of `Math.foo()`):
