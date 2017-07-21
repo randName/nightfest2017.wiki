@@ -52,6 +52,31 @@ if ( cn != -1 ) { // if no circles are on the point, cn is -1
 
 return color.setHSL(hue, 1.0, lum);
 ```
+
+# Rain
+## Setup
+```javascript
+var gn = (r) => ({ cx: rand(), cz: (r?1:rand())*0.8, dx: rand()-0.5, dz: rand()/4+0.75, cl: rand()});
+return {
+    gen: gn,
+    c: Array.from({length: 15}, gn)
+}
+```
+## Loop
+```javascript
+state.c = state.c.map(function(v){
+    v.cz -= v.dz*dt*0.1;
+    if (v.cz < 0) return state.gen(true);
+    v.cx += v.dx*dt*0.01;
+    return v
+});
+```
+## Output
+```javascript
+var cn = state.c.findIndex(v=>(hypot((x-v.cx)*5,z-v.cz)<0.05));
+return color.setHSL(0.6, 1.0, (cn!=-1)?0.5:0 );
+```
+
 # Spiral
 ## Setup
 ```javascript
@@ -72,18 +97,4 @@ return {
 // check if the x, y lie within the specified bands
 var check = state.l.some(i => abs((((x-i+t*0.0001)%1)*4)-y) < 0.02);
 return color.setHSL(z+t*0.0001, 1.0, check?0.5:0 );
-```
-
-# Rain
-## Setup
-```javascript
-// todo
-```
-## Loop
-```javascript
-// todo
-```
-## Output
-```javascript
-// todo
 ```
