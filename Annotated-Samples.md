@@ -52,6 +52,27 @@ if ( cn != -1 ) { // if no circles are on the point, cn is -1
 
 return color.setHSL(hue, 1.0, lum);
 ```
+# Spiral
+## Setup
+```javascript
+// lrange(n) creates an array with n partitions of the range 0-1
+// e.g. lrange(4) gives [0, 0.25, 0.5, 0.75]
+var lrange = n => Array.from(Array(n).keys()).map(i=>i/n);
+
+return {
+    l: lrange(5)
+}
+```
+## Loop
+```javascript
+
+```
+## Output
+```javascript
+// check if the x, y lie within the specified bands
+var check = state.l.some(i => abs((((x-i+t*0.0001)%1)*4)-y) < 0.02);
+return color.setHSL(z+t*0.0001, 1.0, check?0.5:0 );
+```
 
 # Rain
 ## Setup
