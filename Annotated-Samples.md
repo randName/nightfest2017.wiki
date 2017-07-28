@@ -45,9 +45,9 @@ var cn = state.c.findIndex(v => (hypot((x - v.cx) * 5, y - v.cy) <= 0.1));
 if ( cn != -1 ) { // if no circles are on the point, cn is -1
     // turn it on
     lum = 0.5;
-
+    // 0.21+0.2*sin(state.c[cn].cl*2+(t*0.9)%(2*PI)) // freaky fading patterns
     // get the color of the circle and shift it by the time that has passed
-    hue = state.c[cn].cl + t*0.0001;
+    hue = state.c[cn].cl + t*0.1;
 }
 
 return color.setHSL(hue, 1.0, lum);
