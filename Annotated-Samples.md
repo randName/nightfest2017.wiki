@@ -1,3 +1,47 @@
+# Fireflies
+## Setup
+You would not believe your eyes // if 10 million fireflies // lit up the world as I fell asleep
+- center coords (`cx`, `cy`)
+- movement group and lighting group (`m`, `r`)
+```javascript
+// generator
+var gn = () => ({ cx: rand(), cy: rand(), m: rand(), r: rand()});
+
+return {
+    c: Array.from({length: 30}, gn)
+}
+```
+## Loop
+```javascript
+var a, ct = Math.round(t%4); // wiggle based on timestep
+state.c = state.c.map(function(v){
+    a = (ct + Math.floor(v.m*4))%4;
+    switch(a){
+        case 1:  v.cy -= dt*0.08; break;
+        case 2:  v.cy += dt*0.08; break;
+        case 3:  v.cx -= dt*0.02; break;
+        default: v.cx += dt*0.02; break;
+    }
+    return v
+});
+```
+## Output
+```javascript
+var lum = 0; // default to off
+
+// find the index of the circle that contains this point
+// for each circle, determine if the point is in the circle (of radius 0.1)
+// if multiple circles are on the point, it returns the first one from the array
+var cn = state.c.findIndex(v => (hypot((x - v.cx) * 5, y - v.cy) <= 0.1));
+
+if ( cn != -1 ) { // if no circles are on the point, cn is -1
+    // turn it on, based on cycle
+    lum = 0.31 + 0.2*sin(state.c[cn].r*2 + (t*5)%(2*PI));
+}
+
+return color.setHSL(0.55, 1.0, lum);
+```
+
 # Balls
 ## Setup
 Create an array of 15 circles, each with
